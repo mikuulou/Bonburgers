@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BONBURGERS — бургерна в ЖК Лiпiнка, Київ</title>
+<meta name="claude:search" content="Demo website for a burger restaurant with an online menu by categories, prices, a cart and table ordering via QR code. Dark theme with orange accents. Visitors browse burgers, smash burgers, snacks and sauces, add items to a cart and send an order with their table number. Also called a QR menu or restaurant landing page.">
+<meta name="description" content="BONBURGERS — авторські бургери, smash-бургери та закуски. Київ, вул. Сергія Данченка, 8. Вт–Нд 12:00–22:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0d0d; --bg2:#161616; --card:#1c1c1c; --line:#2a2a2a;
+    --text:#f2f2f2; --muted:#9a9a9a; --accent:#ff7a1a; --accent2:#ffb347;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;padding-bottom:90px}
+  h1,h2,h3,.logo{font-family:Oswald,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+  /* Demo bar */
+  .demo-bar{background:#262626;color:var(--muted);font-size:13px;text-align:center;padding:8px 12px}
+  .demo-bar a{color:var(--accent2)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-size:24px;font-weight:700}
+  .logo span{color:var(--accent)}
+  nav a{text-decoration:none;color:var(--muted);margin-left:20px;font-size:15px}
+  nav a:hover{color:var(--text)}
+  .call-btn{background:var(--accent);color:#111;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:999px;font-size:14px;margin-left:20px}
+  @media(max-width:760px){nav .nav-link{display:none}}
+
+  /* Hero */
+  .hero{padding:70px 0 50px;background:radial-gradient(circle at 80% 20%,rgba(255,122,26,.18),transparent 55%)}
+  .hero h1{font-size:clamp(40px,8vw,84px);line-height:1;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);max-width:520px;font-size:17px;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:600;padding:14px 24px;border-radius:999px;text-decoration:none}
+  .btn-main{background:var(--accent);color:#111}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;color:var(--muted);font-size:14px}
+  .facts b{display:block;color:var(--text);font-size:16px}
+
+  /* Table banner */
+  .table-banner{display:none;background:var(--accent);color:#111;font-weight:600}
+  .table-banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .table-banner button{background:#111;color:#fff;border:none;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+
+  /* Menu */
+  section{padding:50px 0}
+  .sec-title{font-size:clamp(30px,5vw,46px);margin-bottom:8px}
+  .sec-sub{color:var(--muted);margin-bottom:26px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;position:sticky;top:62px;background:var(--bg);z-index:10;padding-top:10px}
+  .tab{flex:0 0 auto;background:var(--bg2);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-weight:500;cursor:pointer}
+  .tab.active{background:var(--accent);color:#111;border-color:var(--accent)}
+  .note{background:var(--bg2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:8px;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+  .item-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .item h3{font-size:21px;font-weight:500}
+  .tag{display:inline-block;font-size:11px;color:var(--accent2);border:1px solid rgba(255,179,71,.4);border-radius:6px;padding:1px 7px;margin-top:4px;font-family:Inter,sans-serif;letter-spacing:.04em}
+  .weight{color:var(--muted);font-size:13px;white-space:nowrap}
+  .desc{color:var(--muted);font-size:14px;flex:1}
+  .variants{display:flex;gap:6px;flex-wrap:wrap}
+  .var{background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+  .var.active{border-color:var(--accent);color:var(--text)}
+  .item-bottom{display:flex;justify-content:space-between;align-items:center}
+  .price{font-family:Oswald,sans-serif;font-size:24px}
+  .price small{font-size:14px;color:var(--muted);margin-left:3px}
+  .add{background:var(--accent);color:#111;border:none;border-radius:999px;width:42px;height:42px;font-size:24px;font-weight:600;cursor:pointer;line-height:1}
+  .add:active{transform:scale(.92)}
+  .sauces{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .sauce{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .sauce .add{width:34px;height:34px;font-size:20px}
+
+  /* About / contacts */
+  .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .about-card .ico{font-size:28px;margin-bottom:10px}
+  .about-card h3{font-size:20px;margin-bottom:6px}
+  .about-card p{color:var(--muted);font-size:15px}
+  .contact-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 28px}
+  .contact-list small{color:var(--muted);display:block;font-size:13px}
+  .contact-list a{text-decoration:none;font-weight:600}
+  .donate{margin-top:18px;background:linear-gradient(90deg,#0057b7,#ffd700);color:#111;font-weight:600;padding:14px 18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;text-decoration:none}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  /* Cart bar + drawer */
+  .cart-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);transition:transform .25s;z-index:30;width:min(520px,calc(100% - 24px));background:var(--accent);color:#111;border:none;border-radius:999px;padding:15px 22px;font:inherit;font-weight:600;display:flex;justify-content:space-between;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .cart-bar.show{transform:translateX(-50%) translateY(0)}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}
+  .overlay.show{display:block}
+  .drawer{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg2);border-radius:20px 20px 0 0;max-height:88vh;overflow-y:auto;padding:22px 18px 26px;transform:translateY(100%);transition:transform .25s;max-width:620px;margin:0 auto}
+  .drawer.show{transform:translateY(0)}
+  .drawer h2{font-size:28px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .close{background:none;border:none;color:var(--muted);font-size:28px;cursor:pointer}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cart-row .n{font-weight:500}
+  .cart-row .v{color:var(--muted);font-size:13px}
+  .qty{display:flex;align-items:center;gap:10px}
+  .qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;cursor:pointer}
+  .total{display:flex;justify-content:space-between;font-size:20px;font-family:Oswald,sans-serif;margin:16px 0}
+  .field{margin-bottom:12px}
+  .field label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font:inherit}
+  .drawer .btn{width:100%;margin-top:6px}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+
+  /* Toast */
+  .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);opacity:0;transition:.25s;z-index:60;background:#fff;color:#111;padding:12px 18px;border-radius:12px;font-weight:500;max-width:90%;text-align:center;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .preview{white-space:pre-wrap;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:13px;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  Демо-версія сайту. Спробуйте заказ зі столу:
+  <a href="?table=5">відкрити як «Стіл 5»</a>
+</div>
+
+<header>
+  <div class="wrap head">
+    <a href="#" class="logo" style="text-decoration:none">#BON<span>BURGERS</span></a>
+    <nav>
+      <a class="nav-link" href="#menu">Меню</a>
+      <a class="nav-link" href="#about">Про нас</a>
+      <a class="nav-link" href="#contacts">Контакти</a>
+      <a class="call-btn" href="tel:+380638122112">Зателефонувати</a>
+    </nav>
+  </div>
+</header>
+
+<div class="table-banner" id="tableBanner">
+  <div class="wrap">
+    <span id="tableLabel">🍽 Ви за столом</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="callStaff('waiter')">🙋 Покликати офіціанта</button>
+      <button onclick="callStaff('bill')">🧾 Рахунок</button>
+    </span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Бургери, <br>які <em>запам'ятовуються</em></h1>
+    <p>Авторські та smash-бургери на булочці бріош, хрусткі закуски і 13 соусів. ЖК Лiпiнка, Київ.</p>
+    <div class="btns">
+      <a href="#menu" class="btn btn-main">Дивитися меню</a>
+      <a href="tel:+380638122112" class="btn btn-ghost">Забронювати столик</a>
+    </div>
+    <div class="facts">
+      <div><b>Вт–Нд</b>12:00–22:00</div>
+      <div><b>30+ бургерів</b>і закусок</div>
+      <div><b>Фрі та BBQ</b>до кожного бургера</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 class="sec-title">Меню</h2>
+    <p class="sec-sub">Ціни в гривнях. Додайте страви в кошик, і ми почнемо готувати.</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="menuContent"></div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="sec-title">Про нас</h2>
+    <p class="sec-sub">Маленька бургерна з великими котлетами.</p>
+    <div class="about-grid">
+      <div class="about-card"><div class="ico">🔥</div><h3>Smash-технологія</h3><p>Котлети з яловичини розплющуємо на розпеченій плиті: хрустка скоринка й соковитість усередині.</p></div>
+      <div class="about-card"><div class="ico">🍔</div><h3>Булочка бріош</h3><p>М'яка, злегка солодка булочка в кожному бургері. Для дітей є окреме меню.</p></div>
+      <div class="about-card"><div class="ico">🌱</div><h3>Є веганські</h3><p>Vegan та Beyond: бургери без м'яса, але з тим самим смаком.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <h2 class="sec-title">Контакти</h2>
+    <p class="sec-sub">Замовлення та бронювання столиків — за телефоном.</p>
+    <div class="contacts">
+      <div class="contact-list">
+        <div><small>Адреса</small>вул. Сергія Данченка, 8, Київ, ЖК Лiпiнка</div>
+        <div><small>Телефон</small><a href="tel:+380638122112">+380 (63) 812 21 12</a></div>
+        <div><small>Графік</small>Вівторок–неділя: 12:00–22:00<br>Понеділок: вихідний</div>
+        <div><small>Як дістатися</small><a href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.+%D0%A1%D0%B5%D1%80%D0%B3%D1%96%D1%8F+%D0%94%D0%B0%D0%BD%D1%87%D0%B5%D0%BD%D0%BA%D0%B0,+8,+%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Відкрити в Google Maps →</a></div>
+        <div><small>Instagram</small><a href="https://www.instagram.com/_bonburgers/" target="_blank" rel="noopener">@_bonburgers</a></div>
+      </div>
+    </div>
+    <a class="donate" href="https://send.monobank.ua/jar/6KMLNjepQn" target="_blank" rel="noopener">
+      <span>💪 Донать на ЗСУ разом з нами</span><span>Банка monobank →</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © BONBURGERS · Київ<br>
+  Демо-версія сайту. Ціни взято з меню закладу і можуть змінюватися.
+</footer>
+
+<!-- Кошик -->
+<button class="cart-bar" id="cartBar" onclick="openCart()">
+  <span id="cartCount">🛒 0 позицій</span><span id="cartSum">0 грн</span>
+</button>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <h2>Ваше замовлення <button class="close" onclick="closeCart()" aria-label="Закрити">×</button></h2>
+  <div id="cartItems"></div>
+  <div id="cartForm">
+    <div class="total"><span>Разом</span><span id="cartTotal">0 грн</span></div>
+    <div class="field" id="tableField">
+      <label for="tableInput">Номер столу</label>
+      <input id="tableInput" type="number" min="1" placeholder="Наприклад, 5">
+    </div>
+    <div class="field">
+      <label for="comment">Коментар до замовлення</label>
+      <textarea id="comment" rows="2" placeholder="Без цибулі, соус окремо…"></textarea>
+    </div>
+    <button class="btn btn-main" onclick="sendOrder()">Замовити</button>
+    <div class="preview" id="preview" style="display:none"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== ДАНІ МЕНЮ (з фото меню закладу) ====== */
+const FRIES = "Подається з картоплею фрі та соусом барбекю.";
+const MENU = [
+  { id:"burgers", title:"Бургери", note:"Усі бургери подаються з картоплею фрі та соусом барбекю. Вихід: бургер / фрі / соус.", items:[
+    {n:"Рваний Бурят", w:["400/100/30 г"], p:[489], d:"Булочка бріош, рвана телятина, сирні нагетси з халапеньйо, цибуля Jack Daniels, овочева сальса, соус пікантний тартар, сушена цибуля, петрушка."},
+    {n:"Джонсонюк", w:["300/100/30 г"], p:[325], d:"Булочка бріош, телятина, сир чеддер, томати свіжі, цибуля маринована, айсберг, соус тейсті."},
+    {n:"Блючіз", w:["330/100/30 г"], p:[355], d:"Булочка бріош, телятина, блакитний сир, томати свіжі, кільця цибулі в клярі, салат, соуси блючіз та солодкий чилі."},
+    {n:"Fish", w:["300/100/30 г"], p:[475], d:"Булочка бріош, стейк лосося, томати свіжі, огірок свіжий, цибуля маринована, соуси бальзамік та тартар."},
+    {n:"Classic / Cheese / Double", v:["Classic","Cheese","Double"], w:["290/100/30 г","300/100/30 г","390/100/30 г"], p:[315,325,400], d:"Булочка бріош, телятина, томати свіжі, огірок свіжий, цибуля маринована, сир чеддер, салат, соуси барбекю та гірчичний."},
+    {n:"Duck", w:["360/100/30 г"], p:[480], d:"Булочка бріош, філе качки, сир горгонзола, яблуко, томати свіжі, салат, соуси малиновий та горгонзола."},
+    {n:"Beyond", w:["270/100/30 г"], p:[400], tag:"без м'яса", d:"Булочка бріош, Beyond котлета, томати свіжі, огірок свіжий, цибуля маринована, салат, соуси барбекю та гірчичний."},
+    {n:"Джоні / Дабл Джоні", v:["Джоні","Дабл Джоні"], w:["250/100/30 г","350/100/30 г"], p:[325,425], d:"Булочка бріош, телятина (х2), бекон смажений (х2), цибуля маринована, огірок маринований, сир чеддер (х2), соуси французький та солодкий чилі."},
+    {n:"Black Mamba", v:["Black Mamba","Double Black Mamba"], w:["295/100/30 г","460/100/30 г"], p:[325,425], d:"Булочка бріош, телятина (х2), бекон смажений (х2), вишневий конфі, цибуля маринована, сир чеддер (х2), соус пармезан."},
+    {n:"Shroominator", w:["300/100/30 г"], p:[375], d:"Булочка бріош, телятина, бекон, чеддер, цибуля сушена, гриби печериці, соус солодкий чилі, соус грибний, соус трюфель."},
+    {n:"Stress", w:["440/100/30 г"], p:[475], d:"Булочка бріош, телятина х2, соус малиновий, бекон смажений х2, сир чеддер, сир камамбер, кільця цибулі в клярі, соуси 1000 островів та солодкий чилі."},
+    {n:"Ситий Батя", w:["370/100/30 г"], p:[420], d:"Булочка бріош, телятина, бекон смажений, яйце, сирні палички, свіжі томати, сир чеддер, салат, соус солодкий чилі."},
+    {n:"Кревітос", w:["280/100/30 г"], p:[460], d:"Булочка бріош, телятина, тигрові креветки, апельсиновий конфі, салат, сир чеддер, соус голандський."},
+    {n:"Vegan", w:["300/100/30 г"], p:[315], tag:"вегетаріанський", d:"Булочка бріош, вегетаріанська котлета, томати свіжі, огірок свіжий, салат, цибуля маринована, сир чеддер, соуси барбекю та гірчичний."},
+    {n:"Kids", w:["180/100/30 г"], p:[255], tag:"дитячий", d:"Булочка дитяча, телятина, свіжі томати, свіжий огірок, сир чеддер, салат, дитячий кетчуп. Подається з картоплею фрі та кетчупом."}
+  ]},
+  { id:"smash", title:"Smash", note:"Smash-бургери з яловичини. Подаються з картоплею фрі та соусом барбекю.", items:[
+    {n:"Oklahoma Bon", tag:"double cheese", w:["300/100/30 г"], p:[370], d:"Булочка бріош, яловичина х2, сир чеддер х2, цибуля смажена, огірок маринований, соус гірчичний."},
+    {n:"Classic Smash", v:["Double cheese","Triple cheese"], w:["300/100/30 г","370/100/30 г"], p:[390,450], d:"Булочка бріош, яловичина х2/х3, сир чеддер х2/х3, цибуля маринована, огірок маринований, соус гірчичний, соус барбекю."},
+    {n:"Made Up", tag:"double cheese", w:["350/100/30 г"], p:[395], d:"Булочка бріош, яловичина х2, сир чеддер х2, курячий стріпс, огірок маринований, бекон, цибуля кріспі, соус гірчичний."},
+    {n:"Double Хезе", tag:"double cheese", w:["400/100/30 г"], p:[395], d:"Булочка бріош, яловичина х2, сир чеддер х2, айсберг кімчі, томати, бекон, цибуля кріспі, цибуля джем, соус чеддер, соус пікантний тартар."},
+    {n:"Модифікатор: бекон", w:["10 г"], p:[30], d:"Додайте до будь-якого бургера."},
+    {n:"Модифікатор: перець халапеньйо", w:["15 г"], p:[25], d:"Додайте до будь-якого бургера."}
+  ]},
+  { id:"snacks", title:"Закуски", items:[
+    {n:"Реберця зі свинини", tag:"вагові", w:["100 г"], p:[169], d:"Ціна за 100 г. Рекомендована вага від 300 г."},
+    {n:"Попкорн з креветки", w:["120/60 г"], p:[325], d:"З соусом тартар та солодким чилі."},
+    {n:"Картопля фрі з сиром та беконом", w:["250 г"], p:[199], d:""},
+    {n:"Курячі крила BBQ", w:["250 г"], p:[229], d:""},
+    {n:"Камамбер", v:["3 шт","5 шт"], w:["3 шт","5 шт"], p:[200,280], d:""},
+    {n:"Моцарела", v:["3 шт","5 шт"], w:["3 шт","5 шт"], p:[175,235], d:""},
+    {n:"Курячі стріпси", w:["175 г"], p:[220], d:""},
+    {n:"Батат фрі", w:["100 г"], p:[150], d:""},
+    {n:"Картопля фрі", w:["100 г"], p:[75], d:""},
+    {n:"Бастурма", w:["50 г"], p:[185], d:""},
+    {n:"Сирні нагетси з халапеньйо", w:["100 г"], p:[220], d:""},
+    {n:"Кільця кальмара фрі", w:["150 г"], p:[235], d:""},
+    {n:"Кільця цибулеві фрі", w:["150 г"], p:[155], d:""}
+  ]},
+  { id:"sauces", title:"Соуси", sauces:true, note:"Порція соусу — 30 г.", items:[
+    {n:"BBQ",p:[45]},{n:"Гірчичний",p:[45]},{n:"Тартар",p:[45]},{n:"Сирний",p:[45]},
+    {n:"Солодкий чилі",p:[45]},{n:"Медово-гірчичний",p:[45]},{n:"Малиновий",p:[45]},
+    {n:"Майонез",p:[45]},{n:"Блючіз",p:[75]},{n:"Кисло-солодкий",p:[45]},
+    {n:"Часниковий",p:[45]},{n:"Кетчуп",p:[45]},{n:"Шрірача",p:[75]}
+  ]}
+];
+
+/* ====== НОМЕР СТОЛУ З QR (?table=5) ====== */
+const TABLE = new URLSearchParams(location.search).get("table");
+if (TABLE) {
+  document.getElementById("tableBanner").style.display = "block";
+  document.getElementById("tableLabel").textContent = "🍽 Ви за столом №" + TABLE;
+  document.getElementById("tableField").style.display = "none";
+}
+
+/* ====== РЕНДЕР МЕНЮ ====== */
+let activeTab = MENU[0].id;
+const selected = {}; // обраний варіант для страв з кількома розмірами
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = MENU.map(c =>
+    `<button class="tab ${c.id===activeTab?'active':''}" onclick="setTab('${c.id}')">${c.title}</button>`).join("");
+}
+function setTab(id){ activeTab = id; renderTabs(); renderMenu(); }
+
+function renderMenu(){
+  const cat = MENU.find(c => c.id === activeTab);
+  let html = cat.note ? `<div class="note">${cat.note}</div>` : "";
+  if (cat.sauces) {
+    html += `<div class="sauces">` + cat.items.map((it,i) => `
+      <div class="sauce"><span>${it.n}</span>
+        <span style="display:flex;align-items:center;gap:10px"><span class="price" style="font-size:18px">${it.p[0]}<small>грн</small></span>
+        <button class="add" onclick="addToCart('${cat.id}',${i})" aria-label="Додати">+</button></span>
+      </div>`).join("") + `</div>`;
+  } else {
+    html += `<div class="grid">` + cat.items.map((it,i) => {
+      const key = cat.id + i, v = selected[key] || 0;
+      const variants = it.v ? `<div class="variants">${it.v.map((name,j) =>
+        `<button class="var ${j===v?'active':''}" onclick="pickVar('${key}',${j})">${name}</button>`).join("")}</div>` : "";
+      return `
+      <div class="item">
+        <div class="item-top">
+          <div><h3>${it.n}</h3>${it.tag ? `<span class="tag">${it.tag}</span>` : ""}</div>
+          <span class="weight">${it.w[v] || it.w[0]}</span>
+        </div>
+        ${it.d ? `<p class="desc">${it.d}</p>` : `<p class="desc"></p>`}
+        ${variants}
+        <div class="item-bottom">
+          <span class="price">${it.p[v]}<small>грн</small></span>
+          <button class="add" onclick="addToCart('${cat.id}',${i})" aria-label="Додати">+</button>
+        </div>
+      </div>`;}).join("") + `</div>`;
+  }
+  document.getElementById("menuContent").innerHTML = html;
+}
+function pickVar(key, j){ selected[key] = j; renderMenu(); }
+
+/* ====== КОШИК ====== */
+const cart = []; // {name, variant, price, qty}
+
+function addToCart(catId, i){
+  const it = MENU.find(c => c.id === catId).items[i];
+  const v = selected[catId + i] || 0;
+  const name = it.n, variant = it.v ? it.v[v] : "", price = it.p[v];
+  const found = cart.find(x => x.name === name && x.variant === variant);
+  found ? found.qty++ : cart.push({name, variant, price, qty:1});
+  updateCart();
+  toast("Додано: " + name + (variant ? " (" + variant + ")" : ""));
+}
+function changeQty(idx, d){
+  cart[idx].qty += d;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCart(); renderCart();
+}
+function totals(){
+  return { count: cart.reduce((s,x)=>s+x.qty,0), sum: cart.reduce((s,x)=>s+x.qty*x.price,0) };
+}
+function updateCart(){
+  const {count, sum} = totals();
+  document.getElementById("cartBar").classList.toggle("show", count > 0);
+  document.getElementById("cartCount").textContent = "🛒 " + count + " поз.";
+  document.getElementById("cartSum").textContent = sum + " грн";
+}
+function renderCart(){
+  const box = document.getElementById("cartItems");
+  const form = document.getElementById("cartForm");
+  if (!cart.length){ box.innerHTML = `<p class="empty">Кошик порожній</p>`; form.style.display="none"; return; }
+  form.style.display = "block";
+  box.innerHTML = cart.map((x,i) => `
+    <div class="cart-row">
+      <div><div class="n">${x.name}</div>${x.variant ? `<div class="v">${x.variant}</div>` : ""}<div class="v">${x.price} грн</div></div>
+      <div class="qty"><button onclick="changeQty(${i},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${i},1)">+</button></div>
+    </div>`).join("");
+  document.getElementById("cartTotal").textContent = totals().sum + " грн";
+}
+function openCart(){ renderCart(); document.getElementById("overlay").classList.add("show"); document.getElementById("drawer").classList.add("show"); }
+function closeCart(){ document.getElementById("overlay").classList.remove("show"); document.getElementById("drawer").classList.remove("show"); }
+
+/* ====== ВІДПРАВКА ====== */
+function sendOrder(){
+  const table = TABLE || document.getElementById("tableInput").value.trim();
+  if (!table){ toast("Вкажіть номер столу"); return; }
+  const comment = document.getElementById("comment").value.trim();
+  const lines = cart.map(x => `• ${x.name}${x.variant ? " ("+x.variant+")" : ""} ×${x.qty} = ${x.price*x.qty} грн`);
+  const text = `🍔 НОВЕ ЗАМОВЛЕННЯ\nСтіл №${table}\n\n${lines.join("\n")}\n\nРазом: ${totals().sum} грн` + (comment ? `\nКоментар: ${comment}` : "");
+  sendToTelegram(text);
+  const pv = document.getElementById("preview");
+  pv.style.display = "block";
+  pv.textContent = "Демо: це повідомлення отримає офіціант у Telegram 👇\n\n" + text;
+  toast("Замовлення відправлено ✅");
+}
+function callStaff(type){
+  const text = type === "waiter" ? `🙋 Стіл №${TABLE} кличе офіціанта` : `🧾 Стіл №${TABLE} просить рахунок`;
+  sendToTelegram(text);
+  toast(type === "waiter" ? "Офіціант уже йде 🙌" : "Рахунок незабаром принесуть 🧾");
+}
+
+/* ДЕМО-РЕЖИМ: тут нічого не відправляється.
+   Для реального закладу: зробити серверну функцію (наприклад /api/order на Vercel),
+   яка бере BOT_TOKEN і CHAT_ID зі змінних середовища та шле повідомлення в Telegram.
+   Токен бота НІКОЛИ не вставляти в цей файл, бо його побачить будь-хто. */
+function sendToTelegram(text){
+  console.log("[DEMO] Telegram:", text);
+  // fetch("/api/order", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text})});
+}
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+renderTabs(); renderMenu();
+</script>
+</body>
+</html>
